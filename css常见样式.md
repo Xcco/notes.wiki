@@ -131,3 +131,36 @@ escape("微软雅黑") 把%u换成\
 注意点：
 1.使用这一简写方式你至少要指定 font-size 和 font-family 属性
 2.在缩写时 font-size 与 line-height 中间要加入“/”斜杠
+
+#text-align: center的作用是什么，作用在什么元素上？能让什么元素水平居中
+- 使子元素水平居中 作用在块级元素的子元素上 使行内元素居中
+
+#IE 盒模型和W3C盒模型有什么区别?
+IE盒模型尺寸以border为边界 w3c盒模型尺寸以content为边界
+
+#*{ box-sizing: border-box;}的作用是什么？
+使w3c盒模型计算尺寸方式改为IE盒模型计算尺寸方式
+#line-height: 2和line-height: 200%有什么区别?
+对于应用元素效果相同，由于存在继承性，对于子元素line-height：2仍为字高2倍，line-height：200%为父元素字高2倍（定值）
+
+#inline-block有什么特性？如何去除缝隙？高度不一样的inline-block元素如何顶端对齐?
+1.inline的特性：不占据整行，宽度由内容宽度决定
+2.block的特性，能设置宽高，但是有缝隙问题。
+是由于两行之间有很多空白字符，浏览器都会当作一个文字。
+解决方式：把html写到一起或者将父元素的font-size设置为0，再在inline-block元素上设置自身的font-size,或者两者之间用标注相连。
+两个inline-block元素不能对齐的问题是由于inline元素默认是基于baseline对齐的，要手动设置vertical-align为:top
+#[关于inline-block布局中的一点bug](https://jscode.me/t/inline-block-bug/1037)
+
+#CSS sprite 是什么?
+用ps等将一些小图标集中在一张图片上，然后通过CSS背景定位进行选取所需的部位，这个集成的图片就是雪碧图（或叫精灵图）；
+作用：
+1.减少加载图片时对服务器请求次数；
+2.减少页面的加载时间；
+
+#让一个元素"看不见"有几种方式？有什么区别?
+```
+1.display:none;不占据位置 不影响布局
+2.visibility:hidden;看不见 占据位置
+3.opacity:0 看不见 占据位置
+4.background-color:rgba(0,0,0,0)背景色透明
+```
