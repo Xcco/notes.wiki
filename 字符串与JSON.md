@@ -74,3 +74,23 @@ function isMost(str) {
     return letter+","+number;
   }
 ```
+# 写一个camelize函数，把my-short-string形式的字符串转化成myShortString形式的字符串
+```
+function camelize(str){
+  var letter=str.split('-')
+  var up=[]
+  for(var i=1;i<letter.length;i++){
+    up.push(letter[i][0].toUpperCase()+letter[i].slice(1));
+  }
+  return up.join('');
+}
+```
+# 写一个 ucFirst函数，返回第一个字母为大写的字符 
+```
+function camelize(str){
+  var letter=str.split('')
+  var ls=letter.slice(1)
+  ls.unshift(letter[0].toUpperCase())
+  return ls.join('')
+}
+```
