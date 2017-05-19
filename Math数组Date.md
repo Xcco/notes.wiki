@@ -46,5 +46,7 @@ function getRandColor(){
 var color = getRandColor()
 console.log(color)
 ```
-
+# 数组方法里push、pop、shift、unshift、join、splice分别是什么作用？用 splice函数分别实现push、pop、shift、unshift方法
+[数组](http://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb3000/00143449921138898cdeb7fc2214dc08c6c67827758cd2f000)
+```
 
