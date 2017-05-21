@@ -49,4 +49,63 @@ console.log(color)
 # 数组方法里push、pop、shift、unshift、join、splice分别是什么作用？用 splice函数分别实现push、pop、shift、unshift方法
 [数组](http://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb3000/00143449921138898cdeb7fc2214dc08c6c67827758cd2f000)
 ```
+arr=[1,2]
+//push
+function myPush(arr){
+arr.splice(arr.length,0,"str")
+return arr.length
+}
+//pop
+function myPop(arr){
+var left=arr[arr.length-1]
+arr.splice(-1,1)
+return left
+}
+//unshift
+function myUnshift(arr){
+arr.splice(0,0,"str")
+return arr.length
 
+//shift
+function myShfit(arr){
+var left=arr[1]
+arr.splice(0,1)
+return left
+```
+# 写一个函数，操作数组，数组中的每一项变为原来的平方，在原数组上操作
+```
+function squareArr(arr){
+for(var i=0;i<arr.length;i++){
+arr[i]=arr[i]*arr[i]
+}
+return arr[i]
+}
+var arr = [2, 4, 6]
+squareArr(arr)
+console.log(arr)
+```
+# 写一个函数，操作数组，返回一个新数组，新数组中只包含正数，原数组不变
+```
+function filterPositive(arr){
+  var newArr=[];
+  for(var i=0;i<arr.length;i++){
+    if (typeof arr[i] === "number" && arr[i]>0){
+      newArr.push(arr[i]);
+}
+}
+return newArr;
+}
+var arr = [3, -1,  2,  '饥人谷', true]
+var newArr = filterPositive(arr)
+console.log(newArr)
+console.log(arr)
+```
+# 写一个函数getChIntv，获取从当前时间到指定日期的间隔时间
+```
+function getChIntv(time){
+var miseconds=(time.getTime-
+var year
+}
+var str = getChIntv("2017-02-08");
+console.log(str);
+```
