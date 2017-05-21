@@ -1,3 +1,4 @@
+###date 使用前必须先用new Date()构造 函数后面()不要忘！！！
 # 写一个函数，返回从min到max之间的 随机整数，包括min不包括max 
 ```
 function random(min,max){
@@ -103,9 +104,58 @@ console.log(arr)
 # 写一个函数getChIntv，获取从当前时间到指定日期的间隔时间
 ```
 function getChIntv(time){
-var miseconds=(time.getTime-
-var year
+var miseconds=Math.abs(new Date(time).getTime()-Date.now())
+var days=parseInt(miseconds/86400000)
+var hours=parseInt(miseconds%86400000/3600000)
+var minutes=parseInt((miseconds-(86400000*days)-(3600000*hours))/60000)
+var seconds=parseInt((miseconds-(86400000*days)-(3600000*hours)-(minutes*60000))/1000)
+return (days+"天"+hours+"小时"+minutes+"分钟"+seconds+"秒")
 }
-var str = getChIntv("2017-02-08");
+var str = getChIntv("2017-05-21");
 console.log(str);
 ```
+# 把hh-mm-dd格式数字日期改成中文日期
+```
+function getChsDate(time){
+arr=time.split("-")
+nuYear=arr[0]
+numonth=arr[1]
+nuday=arr[2]
+dict=["零","一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四","二十五","二十六","二十七","二十八","二十九","三十","三十一"]
+year=dict[nuYear[0]]+dict[nuYear[1]]+dict[nuYear[2]]+dict[nuYear[3]]
+month=dict[parseInt(numonth)]
+day=dict[parseInt(nuday)]
+return (year+"年"+month+"月"+day+"日")
+}
+```
+# 写一个函数，参数为时间对象毫秒数的字符串格式，返回值为字符串。假设参数为时间对象毫秒数t，根据t的时间分别返回如下字符串:
+
+* 刚刚（ t 距当前时间不到1分钟时间间隔）
+* 3分钟前 (t距当前时间大于等于1分钟，小于1小时)
+* 8小时前 (t 距离当前时间大于等于1小时，小于24小时)
+* 3天前 (t 距离当前时间大于等于24小时，小于30天)
+* 2个月前 (t 距离当前时间大于等于30天小于12个月)
+* 8年前 (t 距离当前时间大于等于12个月)
+```
+function friendlyDate(time){
+gap=Math.abs(time-Date.now())
+if (gap<60000){
+return "刚刚"
+}
+else if (gap<3600000){
+return "3分钟前"
+}
+else if (gap<86400000*30){
+return "8小时前"
+}
+else if (gap<86400000*30*12){
+return "3天前"
+}
+else {
+return "8年前"
+}
+}
+```
+
+
+
