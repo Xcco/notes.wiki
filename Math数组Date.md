@@ -1,4 +1,4 @@
-###date 使用前必须先用new Date()构造 函数后面()不要忘！！！
+### date 使用前必须先用new Date()构造 函数后面()不要忘！！！
 # 写一个函数，返回从min到max之间的 随机整数，包括min不包括max 
 ```
 function random(min,max){
