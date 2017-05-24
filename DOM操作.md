@@ -1,7 +1,27 @@
+##### innerText和innerHTML textContent作用于单个元素，均会写入属性 
+innerHTML时要注意，是否需要写入HTML。如果写入的字符串是通过网络拿到了，要注意对字符编码来避免XSS攻击
+innerText或textContent属性，这样可以自动对字符串进行HTML编码，保证无法设置任何HTML标签
+innerText不返回隐藏元素的文本，而textContent返回所有文本
+因为CSS允许font-size这样的名称，但它并非JavaScript有效的属性名，所以需要在JavaScript中改写为驼峰式命名fontSize
+# Element有几个重要属性  
+
+nodeName：元素标签名，还有个类似的tagName  
+nodeType：元素类型  
+className：类名  
+id：元素id  
+children：子元素列表（HTMLCollection）  
+childNodes：子元素列表（NodeList）  
+firstChild：第一个子元素  
+lastChild：最后一个子元素  
+nextSibling：下一个兄弟元素  
+previousSibling：上一个兄弟元素  
+parentNode、parentElement：父元素  
+
 # dom对象的innerText和innerHTML有什么区别
 innerText是一个可写属性，返回元素内包含的文本内容，在多层次的时候会按照元素由浅到深的顺序拼接其内容  
 innerHTML属性作用和innerText类似，但是不是返回元素的文本内容，而是返回元素的HTML结构，在写入的时候也会自动构建DOM  
 outerHTML 返回内容还包括本身
+
 #  elem.children和elem.childNodes的区别
 elem.children:获取指定元素的子元素列表，包含HTML元素节点。  
 elem.childNodes：获取指定元素的子元素列表，包含HTML元素节、文本节点、注释节点。元素节点，nodeType 属性将返回 1。
@@ -59,7 +79,6 @@ document.querySelectorAll('li')
 document.getElementsByClassName('btn')  
 document.querySelectorAll('.btn')  
 //选中btn元素
-
 
 
 
