@@ -1,8 +1,10 @@
-##### innerText和innerHTML textContent作用于单个元素，均会写入属性 
+### innerText和innerHTML textContent作用于单个元素，均会写入属性 
 innerHTML时要注意，是否需要写入HTML。如果写入的字符串是通过网络拿到了，要注意对字符编码来避免XSS攻击
 innerText或textContent属性，这样可以自动对字符串进行HTML编码，保证无法设置任何HTML标签
 innerText不返回隐藏元素的文本，而textContent返回所有文本
 因为CSS允许font-size这样的名称，但它并非JavaScript有效的属性名，所以需要在JavaScript中改写为驼峰式命名fontSize
+# [js修改css](https://shadeofgod.github.io/%E9%80%9A%E8%BF%87javascript%E4%BF%AE%E6%94%B9css%E6%A0%B7%E5%BC%8F%E7%9A%84%E6%96%B9%E5%BC%8F/)
+
 # Element有几个重要属性  
 
 nodeName：元素标签名，还有个类似的tagName  
