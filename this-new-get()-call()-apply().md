@@ -49,3 +49,10 @@ apply()是函数对象的一个方法，它的作用是改变函数的调用对�
 　　};
 　　alert(object.getNameFunc()());//My Object 闭包
 ```
+# new
+- 在创建变量时，对于布尔、数值、字符串、null和undefined这个五个原始值类型来说，原始类型优于封装对象
+```
+var s = new String('hello');
+typeof 'hello'; // string
+typeof s; // object
+```
