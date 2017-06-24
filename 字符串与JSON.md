@@ -1,3 +1,4 @@
+#[JSON](http://javascript.ruanyifeng.com/stdlib/json.html)
 # 使用数组拼接出如下字符串
 ```
 var prod = {
