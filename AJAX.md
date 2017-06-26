@@ -5,7 +5,7 @@
 4. 更新网页数据
 - AJAX只能向同源网址（协议、域名、端口都相同）发出HTTP请求，如果发出跨源请求，就会报错
 - 实际上，XMLHttpRequest可以报送各种数据，包括字符串和二进制，而且除了HTTP，它还支持通过其他协议传送（比如File和FTP）  
-[reference](https://segmentfault.com/a/1190000004322487)
+# [reference](https://segmentfault.com/a/1190000004322487)
 # [XMLHttpRequest实例的属性](http://javascript.ruanyifeng.com/bom/ajax.html)
 - readyState
 - onreadystatechange (这个很特殊 没有用驼峰)
