@@ -15,5 +15,13 @@ false
 NaN
 ""或''（空字符串）
 
+```
+ // 注意: showAlert(); 或者 showAlert(param); 在这将无效.
+        // 其必须是函数的一个引用/函数名，而不是函数调用
+        p.onclick = showAlert;(查一下on事件资料)
+```
+
+
+
 ### mouseenter mouseover区别 
 事件绑定父元素 且有子元素时 mouseenter只触发父元素(target) 子元素不再触发 mouseover触发子元素(target)
