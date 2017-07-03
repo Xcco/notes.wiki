@@ -116,6 +116,12 @@ normailize方法用于清理当前节点内部的所有Text节点。它会去除
 - 所有类似数组的对象，都可以使用方括号运算符取出成员，所以一般情况下，都是使用下面的写法，而不使用item方法。
 
 （NodeList实例对象的item方法，接受一个数字索引作为参数，返回该索引对应的成员。如果取不到成员，或者索引不合法，则返回null。）
+#类（伪）数组使用数组方法
+```
+var domNodes = Array.prototype.slice.call(document.getElementsByTagName("*"));
+```
+NodeList对象都属于伪数组。不能应用 Array下的 push , pop 等方法。  
+但是我们能通过 Array.prototype.slice.call 转换为真正的数组的带有 length 属性的对象，这样 domNodes 就可以应用 Array 下的所有方法了。
 # HTMLCollection对象
 HTMLCollection实例对象与NodeList实例对象类似，也是节点的集合，返回一个类似数组的对象。document.links、docuement.forms、document.images等属性，返回的都是HTMLCollection实例对象。  
 下面的每个项目（以及它们指定的属性）都返回 HTMLCollection：
@@ -148,5 +154,4 @@ el.remove()
 2. before()
 3. after()
 4. replaceWith()
-
 
